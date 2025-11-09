@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Interactive OS Simulator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Interactive OS Simulator</h1>
+
+  <div class="form-container">
+    <h2>Enter Processes</h2>
+
+    <label for="algorithm">Algorithm:</label>
+    <select id="algorithm">
+      <option value="FCFS">FCFS</option>
+      <option value="SJF">SJF (non-preemptive)</option>
+      <option value="RR">Round Robin (preemptive)</option>
+      <option value="PRIORITY">Priority (preemptive)</option>
+    </select>
+
+    <label for="quantum" id="quantumLabel" style="display:none">Quantum:</label>
+    <input type="number" id="quantum" value="2" min="1" style="display:none" />
+
+    <div id="processList"></div>
+    <button id="addProcess">+ Add Process</button>
+    <button id="runBtn">Run</button>
+<button id="compareBtn">Compare All</button>
+
+  </div>
+
+  <div class="results">
+    <h2>Results</h2>
+    <table id="resultTable">
+      <thead>
+        <tr>
+          <th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th>Start</th><th>Finish</th><th>Waiting</th><th>Turnaround</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <canvas id="ganttChart" height="200"></canvas>
+    <h3>Algorithm Comparison</h3>
+<canvas id="compareChart" height="150"></canvas>
+
+    <p id="averages"></p>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
